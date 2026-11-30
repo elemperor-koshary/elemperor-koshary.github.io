@@ -146,12 +146,12 @@ const WA="201159381402";
 // ===== الأسعار: عدّل هنا بس =====
 // العروض: [رقم, الاسم, السعر الجديد, السعر القديم]
 const offers=[
- [1,"كشري وسط + حواوشي + سلطة + مخلل",60,75],
- [2,"كشري وسط + ساندوتش كبدة بلدي",45,65],
+ [1,"كشري وسط + حواوشي + سلطة + مخلل",50,75],
+ [2,"كشري وسط + ساندوتش كبدة بلدي",35,65],
  [3,"علبة كشري وسط + رز بلبن + سلطة + عيش توست",45,60],
  [4,"كريب شيش + سوري بطاطس + توميه + مخلل",95,130],
  [5,"كريب كريسبي فريش + باكت بطاطس + مخلل",90,110],
- [6,"كريب بطاطس + رز بلبن + مخلل",70,100],
+ [6,"كريب بطاطس + رز بلبن + مخلل",55,0],
  [7,"كريب ميكس فراخ + بيبسي + مخلل",110,125],
  [8,"طاجن فراخ + سلطة + توست",55,70],
  [9,"سوري شاورما + بيبسي + باكت بطاطس",80,90],
@@ -177,7 +177,7 @@ function ctl(k){const q=cart[k]||0;return q?`<div class="qty"><button onclick="c
 function render(){
   $("grid").innerHTML=offers.map(o=>{const [n,t,p,old]=o,k="o"+n,f=fav.includes(k);
    return `<div class="card"><img class="oi" loading="lazy" decoding="async" width="300" height="150" alt="" data-k="o${n}"><span class="num">عرض ${ar(n)}</span><h3>${t}</h3>
-   <div class="price"><span class="new">${ar(p)} جنيه</span><span class="old">${ar(old)}</span><span class="save">وفّر ${ar(old-p)}</span></div>
+   <div class="price"><span class="new">${ar(p)} جنيه</span>${old?`<span class="old">${ar(old)}</span><span class="save">وفّر ${ar(old-p)}</span>`:""}</div>
    <div class="row">${ctl(k)||`<button class="add" onclick="chg('${k}',1)">أضف للطلب</button>`}
    <button class="heart ${f?"on":""}" onclick="fv('${k}')" aria-label="مفضلة">♥</button></div></div>`}).join("");
   $("nav").innerHTML='<a href="#offers">العروض</a>'+MENU.map(s=>`<a href="#s-${s.id}">${s.title}</a>`).join("");
@@ -208,4 +208,4 @@ const _r=render;render=function(){_r();fillImgs()};
 render();
 </script>
 <script defer src="p1.js"></script><script defer src="p2.js"></script><script defer src="p3.js"></script><script defer src="p4.js"></script></body>
-  </html>
+</html>
