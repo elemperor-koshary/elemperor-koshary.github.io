@@ -76,6 +76,12 @@ header h1{font-size:34px!important;text-shadow:0 2px 10px #0008}
 .ico a small{display:block;color:#8a7560;font-weight:400;font-size:11px;direction:ltr}
 .credit{margin-top:10px;padding-top:8px;border-top:1px solid #e8dcc6;font-size:12px;color:#8a7560;font-weight:700}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b3141c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الإمبراطور">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFN0lEQVR4nO3dPXIbRxBA4aGLuROVywGPpPs4Y6BM55EO5VKmGygY13qLQgOzM9O/eF9OAJx+7F0ClP3y7dNbA275w/sFIC7igIg4ICIOiIgDIuKAiDggIg6IiAOiV+8X4OOvL39e/ZIf7z81XklkL+XfPp/oYFztYmrGoRqEpF4odeJwCUJSI5T0cYRq4nepK8kaR/AmfpexknxxpMviLFcimeJIncVZlkRyxFEmi7P4iUSPo2QWZ5ETiRtH+SzOYiYSMY6nyuIsWiLhPnh72jJavO890OaIdjSOgqyQKJuDMs6CnIb/5ghyEDH5rhDnzUEZ9/mej2cclDHC8ZR8LitkMcH+EuOwOShjjv25WcdBGSuMT880DspYZ3mGdnFQxi5mJ2kUB2XsZXOeFnFQhgaDU1WPgzL0aJ+tbhyUoU31hBXjoAwbeuesFQdlWFI6bZU4KMOexplH+XsOBLQ/DtaGl+0nvzkOyvC19/x3xkEZEWycAvccEG2Lg7URx65Z7ImDMqLZMhEuKxBtiIO1EdP6XFbjoIzIFqfDZQWipThYG/GtzIjNAdF8HKyNLKYnxeaAaDIO1kYuc/Nic0A0E0fhtfH9n3+9X4KWiamxOf7Xyyjcx1WX4yi8Nsq7Ojs2x3/OC4Pl0V2Lg7WR3aUJsjlau7UqWB6NOJrcAX1ciMPrmlJySI7f1Pgcc2wOvaO8/8hKz5sl9xxxNJ0DHXnM7c+bpYw2Hge/p1QyOM00m6Pt/pkbf7SNz5tobbRccbRsh/tBuhefLI626YivPsj6k6Yrow3GEe2GY/Gg574843TvGJlpvs3R5RpVrld7yBrHtJU5PdvKSRzHxKHb3zrkLaONxBHthuMs9dG7ezjZxJujs3+7wuUNEhfp42hRZxDzVV1SIY4Rxu+uFiijlYnD/sPVO49Zo4xWJo5WaCRx1ImjCX0Y/y1IpUYfxBH599ibPsxGe1TGT7fd/fmW2hyd14TSlfFQwTgONtOq18ShZhz2AyuZSM04mu20SpbRCseBdcQBEXFARBwQEQdExAERcUBEHBARB0TEARFxQEQcED2I48f7T5vXARf358vmgIg4ICIOiIgDIuKAiDggehwHv81W9XCybA6IiAMi4oBoKA5uO+oZmSmbAyLigIg4IBqNg9uOSganyeaA6NX7BTz2+evf3i/hSV3YHFxZahifY4LNUfW/fhF/I3LPAdG1OLiyZHdpgmwOiC7HwfLI6+rs2BwQzcTB8shoYmpsDogm42B55DI3LzYHRC/fPr1Nf3G6/6fCc5pe82wOiJbi4M4jvpUZsTkgWo2D5RHZ4nQ2bA76iGl9LlxWINoTB8sjmi0T2bY56COOXbPgsgLRzjhYHhFsnMLmzUEfvvae//7LCn142X7y3HNApBIHy8OexplrbQ76sKR02oqXFfqwoXfOuvcc9KFN9YTVb0jpQ4/22Vr8tkIfGgxO1ehXWfrYy+Y87d7noI9dzE7S9E0w+lhneYbW75DSxwrj03N4+5w+5tif29I/alrEv4ka5PXj5PnBGytkhOMpOX8qSx/3+Z6P52XljEvMBxF+bKL8PUeEs4gjyGlE2RyHJ18hQbLoomyOQ6jTMRbtew+3OQ5PtUKiZdHFjaMrn0jMLLrocXQlE4mcRZcjjq5MIvGz6DLF0aVOJEsWXb44unSJ5MqiyxrHIXglGZs4pI/jEKqS1E0c6sRx5hJKjSDOasZxphpKvSDO6sdx00QxtTu46UnjwIhwH7whDuKAiDggIg6IiAMi4oCIOCAiDoh+Af8O0W9Fo+cwAAAAAElFTkSuQmCC">
 </head>
 <body>
 <header>
@@ -206,5 +212,28 @@ $("send").onclick=()=>{
 const _r=render;render=function(){_r();fillImgs()};
 render();
 </script>
-<script defer src="p1.js"></script><script defer src="p2.js"></script><script defer src="p3.js"></script><script defer src="p4.js"></script></body>
+<script defer src="p1.js"></script><script defer src="p2.js"></script><script defer src="p3.js"></script><script defer src="p4.js"></script><style>
+#instBar{position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#fff;color:#2a1a14;border:2px solid #c9962b;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.28);display:none;font-family:Tahoma,Arial,sans-serif;direction:rtl}
+#instBar b{display:block;font-size:16px;margin-bottom:4px}
+#instBar p{font-size:14px;margin:0 0 8px;line-height:1.5}
+#instBar .r{display:flex;gap:8px}
+#instBar button{border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+#instGo{background:#b3141c;color:#fff;flex:1}#instNo{background:#eee;color:#444}
+</style>
+<div id="instBar" role="dialog"><b>📲 ثبّت المنيو كتطبيق على موبايلك</b><p id="instTxt">افتح المنيو بضغطة واحدة من شاشة الموبايل، ومن غير تحميل من المتجر.</p><div class="r"><button id="instGo">ثبّت التطبيق</button><button id="instNo">مش دلوقتي</button></div></div>
+<script>
+(function(){
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+var bar=document.getElementById('instBar'),go=document.getElementById('instGo'),no=document.getElementById('instNo'),txt=document.getElementById('instTxt'),dp=null;
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone||localStorage.getItem('instNo'))return;
+no.onclick=function(){bar.style.display='none';localStorage.setItem('instNo','1')};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;bar.style.display='block';
+go.onclick=function(){bar.style.display='none';dp.prompt();dp=null}});
+window.addEventListener('appinstalled',function(){bar.style.display='none'});
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+if(ios){txt.innerHTML='اضغط على زر المشاركة <b style="display:inline">⬆️</b> في أسفل Safari ثم اختر <b style="display:inline">«إضافة إلى الشاشة الرئيسية»</b>.';go.style.display='none';no.textContent='تمام';setTimeout(function(){bar.style.display='block'},1500)}
+})();
+</script>
+</body>
 </html>
