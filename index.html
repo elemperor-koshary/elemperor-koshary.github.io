@@ -256,6 +256,7 @@ window.addEventListener('appinstalled',function(){bar.style.display='none'});
 var ua=navigator.userAgent;
 var isIos=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line\//.test(ua);
+if(isIos){var ib=document.getElementById('instBar');if(ib)ib.parentNode.removeChild(ib)}
 if(!isIos||!isSafari||window.MSStream)return;
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
 try{if(localStorage.getItem('iosSheetDone'))return}catch(e){}
