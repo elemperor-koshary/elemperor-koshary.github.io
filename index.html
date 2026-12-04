@@ -231,8 +231,41 @@ no.onclick=function(){bar.style.display='none';localStorage.setItem('instNo','1'
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;bar.style.display='block';
 go.onclick=function(){bar.style.display='none';dp.prompt();dp=null}});
 window.addEventListener('appinstalled',function(){bar.style.display='none'});
-var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
-if(ios){txt.innerHTML='اضغط على زر المشاركة <b style="display:inline">⬆️</b> في أسفل Safari ثم اختر <b style="display:inline">«إضافة إلى الشاشة الرئيسية»</b>.';go.style.display='none';no.textContent='تمام';setTimeout(function(){bar.style.display='block'},1500)}
+})();
+</script>
+<style>
+#iosSheet{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);align-items:flex-end;justify-content:center;direction:rtl;font-family:inherit}
+#iosSheet.show{display:flex}
+#iosSheet .bx{background:#fff;color:#2a1a14;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25);position:relative}
+#iosSheet h3{margin:0 0 10px;font-size:17px;padding-left:34px}
+#iosSheet .x{position:absolute;left:10px;top:10px;width:32px;height:32px;border:0;border-radius:50%;background:#eee;color:#444;font-size:18px;line-height:1;cursor:pointer}
+#iosSheet ol{list-style:none;margin:0 0 12px;padding:0}
+#iosSheet li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eee;font-size:15px;line-height:1.5}
+#iosSheet li:first-child{border-top:0}
+#iosSheet .n{flex:none;width:24px;height:24px;border-radius:50%;background:#b3141c;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+#iosSheet .ic{flex:none;width:40px;height:40px;border-radius:10px;background:#f2f2f7;display:flex;align-items:center;justify-content:center}
+#iosSheet .ok{display:block;width:100%;border:0;border-radius:10px;padding:12px;background:#b3141c;color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+</style>
+<div id="iosSheet" role="dialog" aria-modal="true" aria-label="تثبيت المنيو على الآيفون"><div class="bx"><button class="x" id="iosX" aria-label="إغلاق">&times;</button><h3>📲 ثبّت المنيو على الآيفون في 3 خطوات</h3><ol>
+<li><span class="n">1</span><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="زر المشاركة"><path d="M12 15V3"/><path d="M8.5 6.5 12 3l3.5 3.5"/><path d="M7 9H5.5A1.5 1.5 0 0 0 4 10.5v9A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 18.5 9H17"/></svg></span><span>دوس على زرار المشاركة اللي تحت في Safari</span></li>
+<li><span class="n">2</span><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="إضافة إلى الشاشة الرئيسية"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span>اختار <b>«إضافة إلى الشاشة الرئيسية»</b></span></li>
+<li><span class="n">3</span><span class="ic" style="width:auto;padding:0 12px;font-weight:700;color:#007aff">إضافة</span><span>دوس <b>«إضافة»</b> فوق على اليمين</span></li>
+</ol><button class="ok" id="iosOk">تمام، فهمت</button></div></div>
+<script>
+(function(){
+var ua=navigator.userAgent;
+var isIos=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|Line\//.test(ua);
+if(!isIos||!isSafari||window.MSStream)return;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+try{if(localStorage.getItem('iosSheetDone'))return}catch(e){}
+var sh=document.getElementById('iosSheet');
+function ev(n){var t=0;(function f(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true})}else if(t++<40){setTimeout(f,500)}})()}
+function done(){sh.classList.remove('show');try{localStorage.setItem('iosSheetDone','1')}catch(e){}}
+document.getElementById('iosX').onclick=function(){done();ev('ios-sheet-dismissed')};
+document.getElementById('iosOk').onclick=function(){done();ev('ios-sheet-ok')};
+sh.addEventListener('click',function(e){if(e.target===sh){done();ev('ios-sheet-dismissed')}});
+setTimeout(function(){sh.classList.add('show');ev('ios-install-hint-shown')},1500);
 })();
 </script>
 <script data-goatcounter="https://elemperor.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -245,7 +278,6 @@ var shown=false;
 window.addEventListener('beforeinstallprompt',function(){if(!shown){shown=true;ev('install-prompt-available')}});
 var g=document.getElementById('instGo');if(g)g.addEventListener('click',function(){ev('install-button-tap')});
 window.addEventListener('appinstalled',function(){ev('app-installed')});
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!sa&&!localStorage.getItem('instNo'))setTimeout(function(){ev('ios-install-hint-shown')},1600);
 })();
 </script>
 </body>
