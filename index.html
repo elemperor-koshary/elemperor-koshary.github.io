@@ -194,7 +194,7 @@ function render(){
   $("cnt").textContent=ar(cnt);$("sum").textContent=ar(sum);$("bar").classList.toggle("show",cnt>0);
   $("lines").innerHTML=items.map(k=>`<div class="line"><span>${catalog[k].n}</span><b>${ar(cart[k])} × ${ar(catalog[k].p)}</b></div>`).join("");
   $("tot").textContent=ar(sum);
-  $("free").textContent=sum>=300?"(التوصيل مجاني)":sum>0?`(باقي ${ar(300-sum)} جنيه للتوصيل المجاني)`:"";
+  $("free").textContent=sum>=300?"(التوصيل مجاني)":sum>0?`+ خدمة التوصيل (باقي ${ar(300-sum)} جنيه للتوصيل المجاني)`:"";
   save();
 }
 function chg(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);render()}
@@ -206,7 +206,7 @@ $("send").onclick=()=>{
   if(!$("name").value.trim()||!$("phone").value.trim()||!$("addr").value.trim()){alert("اكتب الاسم والموبايل والعنوان");return}
   const sum=items.reduce((a,k)=>a+cart[k]*catalog[k].p,0);
   let m="طلب جديد من الموقع 👑\n\n"+items.map(k=>`• ${catalog[k].n} × ${cart[k]} = ${cart[k]*catalog[k].p} جنيه`).join("\n")+
-   `\n\nالإجمالي: ${sum} جنيه${sum>=300?" (توصيل مجاني)":""}\nالاسم: ${$("name").value}\nالموبايل: ${$("phone").value}\nالعنوان: ${$("addr").value}\nالدفع: كاش عند الاستلام`;
+   `\n\nالإجمالي: ${sum} جنيه${sum>=300?" (توصيل مجاني)":" + خدمة التوصيل"}\nالاسم: ${$("name").value}\nالموبايل: ${$("phone").value}\nالعنوان: ${$("addr").value}\nالدفع: كاش عند الاستلام`;
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");
 };
 const _r=render;render=function(){_r();fillImgs()};
